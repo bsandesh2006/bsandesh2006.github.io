@@ -9,6 +9,18 @@ const statusEL= document.getElementById("status");
 const resultEL= document.getElementById("result");
 
 
+function renderPeople(title, people) {
+  if (!people.length) return `<h3>${title}</h3><p>Not listed</p>`;
+  const cards = people.map(p => `
+    <div class="person-card">
+      <img src="${p.profile_path ? IMG_PROFILE + p.profile_path : PLACEHOLDER}" alt="${p.name}">
+      <p>${p.name}</p>
+    </div>
+  `).join("");
+  return `<h3>${title}</h3><div class="people-grid">${cards}</div>`;
+}
+
+
 form.addEventListener("submit" , async (e) => {
         e.preventDefault();
         const query = input.value.trim();
@@ -30,6 +42,12 @@ form.addEventListener("submit" , async (e) => {
            const movie = data.results[0];
            const year = movie.release_date ? movie.release_date.split("-")[0] : "Unknown";
            const poster = movie.poster_path ? IMG_POSTER + movie.poster_path : PLACEHOLDER;
+        
+           const directors = credits.crew.filter(p => p.job === "Director");
+           const musicDirectors = credits.crew.filter(
+            p => p.job === "Original Music Composer" || p.job === "Music"
+            );
+           const mainLeads = credits.cast.slice(0, 4);
 
            statusEL.textContent = "";
            resultEL.innerHTML = `
@@ -40,6 +58,9 @@ form.addEventListener("submit" , async (e) => {
                    <p>${movie.overview}</p>
                </div>
            </div>
+           ${renderPeople("Director", directors)}
+            ${renderPeople("Music Director", musicDirectors)}
+            ${renderPeople("Main Leads", mainLeads)}
         `
         }catch (err){
             statusEL.textContent = "Something went wrong";
