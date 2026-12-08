@@ -57,3 +57,49 @@ form.addEventListener("submit", async (e) => {
     statusEL.textContent = err.message || "Something went wrong";
   }
 });
+
+
+const AI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+const GEMINI_API_KEY = ""; // Leave empty if calling via your own backend/proxy; avoid committing secret keys to public repos
+
+const aiForm = document.getElementById("aiForm");
+const aiInput = document.getElementById("aiInput");
+const aiStatus = document.getElementById("aiStatus");
+const aiAnswer = document.getElementById("aiAnswer");
+
+aiForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = aiInput.value.trim();
+  if (!question) return;
+
+  if (!GEMINI_API_KEY) {
+    aiStatus.textContent = "";
+    aiAnswer.textContent = "Add a Gemini API key or connect a backend proxy endpoint to enable live AI replies.";
+    return;
+  }
+
+  aiStatus.textContent = "Thinking...";
+  aiAnswer.textContent = "";
+
+  try {
+    const res = await fetch(`${AI_ENDPOINT}?key=${encodeURIComponent(GEMINI_API_KEY)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: "You are a helpful Q&A assistant on Sandesh's personal cinema and art site. Give clear, concise answers." }]
+        },
+        contents: [{ parts: [{ text: question }] }]
+      })
+    });
+    if (!res.ok) throw new Error("AI request failed");
+    const data = await res.json();
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No answer returned.";
+
+    aiStatus.textContent = "";
+    aiAnswer.textContent = reply;
+  } catch (err) {
+    aiStatus.textContent = "";
+    aiAnswer.textContent = "Could not reach the AI service.";
+  }
+});
