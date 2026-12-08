@@ -43,11 +43,11 @@ form.addEventListener("submit" , async (e) => {
            const year = movie.release_date ? movie.release_date.split("-")[0] : "Unknown";
            const poster = movie.poster_path ? IMG_POSTER + movie.poster_path : PLACEHOLDER;
         
-           const directors = credits.crew.filter(p => p.job === "Director");
-           const musicDirectors = credits.crew.filter(
+           const directors = data.crew.filter(p => p.job === "Director");
+           const musicDirectors = data.crew.filter(
             p => p.job === "Original Music Composer" || p.job === "Music"
             );
-           const mainLeads = credits.cast.slice(0, 4);
+           const mainLeads = data.cast.slice(0, 4);
 
            statusEL.textContent = "";
            resultEL.innerHTML = `
