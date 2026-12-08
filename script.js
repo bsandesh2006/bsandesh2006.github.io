@@ -60,7 +60,7 @@ form.addEventListener("submit", async (e) => {
 
 
 const AI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
-const GEMINI_API_KEY = "AQ.Ab8RN6LKh60PHr5G1H7A5Z98KqoqzD-FI2TSyZRW3Q6JY0RsCw"; // Leave empty if calling via your own backend/proxy; avoid committing secret keys to public repos
+const GEMINI_API_KEY = "AQ.Ab8RN6J81L7wfKomf_fKyvLc6lKAHPOARd7ZxCmTuOy8TEBl-A"; 
 
 const aiForm = document.getElementById("aiForm");
 const aiInput = document.getElementById("aiInput");
