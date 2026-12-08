@@ -82,16 +82,21 @@ aiForm.addEventListener("submit", async (e) => {
   aiAnswer.textContent = "";
 
   try {
-    const res = await fetch(`${AI_ENDPOINT}?key=${encodeURIComponent(GEMINI_API_KEY)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: "You are a helpful Q&A assistant on Sandesh's personal cinema and art site. Give clear, concise answers." }]
+    
+    const res = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
         },
-        contents: [{ parts: [{ text: question }] }]
-      })
-    });
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: "You are a helpful Q&A assistant on Sandesh's personal cinema and art site. Give clear, concise answers." }]
+          },
+          contents: [{ parts: [{ text: question }] }]
+        })
+      });
+          
     if (!res.ok) throw new Error("AI request failed");
     const data = await res.json();
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No answer returned.";
